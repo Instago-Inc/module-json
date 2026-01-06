@@ -1,25 +1,33 @@
-# @instago/json
+# module/json - V8 module
 
-Small set of JSON helpers to safely parse, stringify, and merge data without crashing your workflow.
+This module provides small, reliable JSON helpers meant to keep workflows steady when inputs are messy or unknown. It focuses on safe parsing and light object merging without forcing strict error handling.
 
-- Version: 1.0.0
-- Entry: index.js
-- Exports: `{ parseSafe, stringify, tryParse, merge }`
-- Dependencies: none
+Learn more about the platform at https://instago.ai.
 
-## API
-- `parseSafe(str, fallback)` – JSON.parse with fallback (default null).
-- `tryParse(str)` – JSON.parse, returns `undefined` on error.
-- `stringify(obj)` – JSON.stringify with empty string fallback on error.
-- `merge(target, source)` – shallow merge objects (arrays copied).
+## Technical reference
 
-## Example
+Exports:
+- `parseSafe(str, fallback)` – Parses JSON with a fallback value (defaults to `null`).
+- `stringify(obj)` – Serializes JSON, returning an empty string on failure.
+- `tryParse(str)` – Parses JSON, returning `undefined` on failure.
+- `merge(target, source)` – Shallow merge; arrays are copied, objects are merged by key.
+
+Usage:
 ```js
-const j = require('json@1.0.0');
+const json = require('json@latest');
 
-const val = j.parseSafe('{"a":1}', null);
-const merged = j.merge({ a: 1 }, { b: 2 });
+const value = json.parseSafe('{"a":1}', null);
+const merged = json.merge({ a: 1 }, { b: 2 });
 ```
 
-## Notes
-- Pure JS; intended for resilience over strictness.
+Configuration:
+- No required or optional environment keys.
+
+Examples:
+```js
+const json = require('json@latest');
+
+const parsed = json.tryParse('{"ok":true}');
+const fallback = json.parseSafe('bad json', { ok: false });
+const payload = json.stringify({ id: 123 });
+```
